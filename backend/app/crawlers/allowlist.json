@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Khan Academy",
+    "base_url": "https://zh.khanacademy.org",
+    "allowed_paths": ["/math", "/math/algebra", "/math/calculus", "/math/geometry", "/math/statistics-probability", "/math/pre-algebra", "/math/precalculus", "/math/differential-calculus", "/math/integral-calculus", "/math/linear-algebra"],
+    "enabled": true,
+    "respect_robots_txt": true,
+    "rate_limit_seconds": 3,
+    "max_pages": 100,
+    "notes": "公開教育平台，僅索引中繼資料與標題"
+  },
+  {
+    "name": "MIT OpenCourseWare",
+    "base_url": "https://ocw.mit.edu",
+    "allowed_paths": ["/courses/mathematics", "/courses/18-06", "/courses/18-01", "/courses/18-02", "/courses/18-03"],
+    "enabled": true,
+    "respect_robots_txt": true,
+    "rate_limit_seconds": 3,
+    "max_pages": 10,
+    "notes": "MIT 開放式課程，CC BY-NC-SA 授權"
+  },
+  {
+    "name": "均一教育平台",
+    "base_url": "https://www.junyiacademy.org",
+    "allowed_paths": ["/article", "/exercise", "/junyi"],
+    "enabled": true,
+    "respect_robots_txt": true,
+    "rate_limit_seconds": 3,
+    "max_pages": 20,
+    "notes": "台灣教育平台，僅索引公開課程列表"
+  },
+  {
+    "name": "LocalTestSite",
+    "base_url": "http://localhost:9999",
+    "allowed_paths": ["/"],
+    "enabled": true,
+    "respect_robots_txt": false,
+    "rate_limit_seconds": 0,
+    "max_pages": 5,
+    "notes": "本機測試用"
+  }
+]
