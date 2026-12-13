@@ -1,0 +1,30 @@
+name: Import verified EduBridge history
+on:
+  push:
+    branches: [import-edubridge-v2]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'ainne4713-debug/EduBridge-AI-v2' && github.actor == 'ainne4713-debug'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Verify and publish the original commit without overwriting changes
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = 0091a4ea1a259517c0e85228291c145dbffbc651
+          test "$(git ls-tree --name-only HEAD)" = 'edubridge-v2.bundle'
+          echo 'a2f6a8b8ac0843600c3f15d09b5c450e014d8fd4be9aaa54f9fceecaae6543b8  edubridge-v2.bundle' | sha256sum -c -
+          git bundle verify edubridge-v2.bundle
+          git fetch ./edubridge-v2.bundle refs/heads/main
+          test "$(git rev-parse FETCH_HEAD)" = '0c928f6ebfb44114c77e478e28576fbb4810dd28'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          tree=$(git rev-parse 'FETCH_HEAD^{tree}')
+          result=$(git commit-tree "$tree" -p HEAD -p FETCH_HEAD -m 'Publish EduBridge AI 2.0 with original source history')
+          git push origin "$result:refs/heads/main"
